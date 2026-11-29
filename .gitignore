@@ -16,3 +16,6 @@ dados/processed/*
 runs/
 mlruns/
 wandb/
+
+# Modelos treinados localmente
+modelos/

@@ -19,7 +19,8 @@ setup:            ## Cria o venv e instala dependências base + dev
 	$(PIP) -e ".[dev]"
 	$(PY) -m ipykernel install --user --name estudos --display-name "Python (estudos)"
 
-torch:            ## Instala PyTorch (CPU) para a trilha de Deep Learning
+torch:            ## Opcional: PyTorch (CPU) local. Para treinar, prefira o Colab com GPU
+	@echo "Aviso: o PyTorch ocupa ~1 GB. Se for treinar no Colab, não precisa instalar localmente."
 	$(PIP) torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 test:             ## Roda os testes das implementações do zero
