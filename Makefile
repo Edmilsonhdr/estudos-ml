@@ -4,14 +4,23 @@ VENV := .venv
 PY := $(VENV)/bin/python
 DATA := $(shell date +%Y-%m-%d)
 
+# Usa o uv se estiver instalado (mais rápido e não precisa de python3-venv)
+UV := $(shell command -v uv 2>/dev/null || ls $(HOME)/.local/bin/uv 2>/dev/null)
+ifeq ($(UV),)
+  MKVENV := python3 -m venv $(VENV) && $(PY) -m pip install -U pip
+  PIP := $(PY) -m pip install
+else
+  MKVENV := $(UV) venv $(VENV)
+  PIP := $(UV) pip install --python $(PY)
+endif
+
 setup:            ## Cria o venv e instala dependências base + dev
-	python3 -m venv $(VENV)
-	$(PY) -m pip install -U pip
-	$(PY) -m pip install -e ".[dev]"
+	test -d $(VENV) || ($(MKVENV))
+	$(PIP) -e ".[dev]"
 	$(PY) -m ipykernel install --user --name estudos --display-name "Python (estudos)"
 
 torch:            ## Instala PyTorch (CPU) para a trilha de Deep Learning
-	$(PY) -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+	$(PIP) torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 test:             ## Roda os testes das implementações do zero
 	$(PY) -m pytest
