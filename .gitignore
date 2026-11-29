@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dados e artefatos pesados ficam fora do git
+dados/raw/*
+dados/processed/*
+!dados/**/.gitkeep
+*.pt
+*.pth
+*.ckpt
+runs/
+mlruns/
+wandb/
